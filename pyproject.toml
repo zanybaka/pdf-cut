@@ -1,0 +1,17 @@
+[project]
+name = "pdfcut"
+version = "0.1.0"
+description = "Cut PDF by page numbers: keep or remove specified pages"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pypdf>=4.0"]
+
+[project.scripts]
+pdfcut = "pdfcut.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pdfcut"]
