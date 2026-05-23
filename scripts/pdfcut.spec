@@ -60,7 +60,7 @@ a = Analysis(
     [str(ROOT / "src" / "pdfcut" / "ui.py")],
     pathex=[str(ROOT / "src")],
     binaries=[],
-    datas=[(str(ICON), "assets")],
+    datas=[],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

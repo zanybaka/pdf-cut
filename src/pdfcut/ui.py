@@ -37,11 +37,17 @@ def app_version() -> str:
 
 def app_icon_path() -> Path | None:
     if getattr(sys, "frozen", False):
-        base = Path(getattr(sys, "_MEIPASS", Path(sys.executable).parent))
+        bundle_resources = Path(sys.executable).resolve().parent.parent / "Resources"
+        candidates = [
+            bundle_resources / "icon.icns",
+        ]
     else:
         base = Path(__file__).resolve().parents[2]
-    for name in ("icon.icns", "icon-source.png", "AppIcon.appiconset/AppIcon-1024.png"):
-        path = base / "assets" / name
+        candidates = [
+            base / "assets" / name
+            for name in ("icon.icns", "icon-source.png", "AppIcon.appiconset/AppIcon-1024.png")
+        ]
+    for path in candidates:
         if path.is_file():
             return path
     return None
