@@ -18,17 +18,11 @@ bash scripts/link_artifacts.sh
 mkdir -p "$BUILD_DIR/pyinstaller" "$DIST_DIR"
 uv sync --dev
 uv run pyinstaller \
-  --name pdfcut \
-  --windowed \
   --noconfirm \
   --clean \
-  --paths src \
-  --icon "$ICON" \
-  --add-data "$ICON:assets" \
   --distpath "$DIST_DIR" \
   --workpath "$BUILD_DIR/pyinstaller" \
-  --specpath "$BUILD_DIR/pyinstaller" \
-  src/pdfcut/ui.py
+  "$ROOT_DIR/scripts/pdfcut.spec"
 
 if [[ "$(uname -s)" == "Darwin" ]] && command -v codesign >/dev/null 2>&1; then
   xattr -cr "$DIST_DIR/pdfcut.app" 2>/dev/null || true

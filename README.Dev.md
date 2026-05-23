@@ -38,6 +38,8 @@ This uses `macos-icon-gen` for `assets/AppIcon.appiconset` (824px safe zone and 
 bash scripts/build_app.sh
 ```
 
+PyInstaller settings live in `scripts/pdfcut.spec`. The spec drops unused Qt modules (QML, Quick, Pdf, VirtualKeyboard) that the Widgets-only UI does not need.
+
 Output:
 
 ```bash
