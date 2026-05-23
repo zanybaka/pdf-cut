@@ -3,5 +3,9 @@
 __pycache__/
 *.py[cod]
 .venv/
-dist/
+build
+dist
 *.egg-info/
+assets/icon.iconset/
+/AGENTS.md
+/.cursor/rules/writing-style.mdc

@@ -1,0 +1,24 @@
+First Launch on macOS
+=====================
+
+macOS blocks apps from unidentified developers by default.
+The easiest fix is one Terminal command:
+
+    xattr -cr "/Applications/pdfcut.app"
+
+Then double-click the app. It will open normally.
+
+
+Without Terminal:
+
+1. Double-click the app. macOS shows a "cannot be opened" alert. Click Done.
+2. Open System Settings, then Privacy & Security.
+3. Scroll down to the Security section.
+4. If "pdfcut was blocked" appears, click Open Anyway.
+5. Enter your password if prompted.
+6. Double-click the app again and click Open in the final dialog.
+
+You only need to do this once.
+
+--
+https://github.com/zanybaka/pdf-cut

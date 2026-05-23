@@ -1,0 +1,77 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "dev: run UI",
+      "type": "shell",
+      "command": "bash",
+      "args": ["scripts/run_ui.sh"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "UV_PROJECT_ENVIRONMENT": "${env:HOME}/.venv/pdfcut"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "dist: prep artifact links",
+      "type": "shell",
+      "command": "bash",
+      "args": ["scripts/link_artifacts.sh"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "dist: build macOS app",
+      "type": "shell",
+      "command": "bash",
+      "args": ["scripts/build_app.sh"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "UV_PROJECT_ENVIRONMENT": "${env:HOME}/.venv/pdfcut"
+        }
+      },
+      "dependsOn": ["dist: prep artifact links"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    },
+    {
+      "label": "dist: run macOS app",
+      "type": "shell",
+      "command": "bash",
+      "args": ["scripts/run_app.sh"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "UV_PROJECT_ENVIRONMENT": "${env:HOME}/.venv/pdfcut"
+        }
+      },
+      "dependsOn": ["dist: prep artifact links"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    },
+    {
+      "label": "dist: build macOS dmg",
+      "type": "shell",
+      "command": "bash",
+      "args": ["scripts/build_dmg.sh"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "UV_PROJECT_ENVIRONMENT": "${env:HOME}/.venv/pdfcut"
+        }
+      },
+      "dependsOn": ["dist: prep artifact links"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    }
+  ]
+}
